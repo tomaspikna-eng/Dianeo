@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "DIANEO",
+    "slug": "dianeo-mobile",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "android": {
+      "package": "com.dianeo.mobile.demo",
+      "versionCode": 2,
+      "allowBackup": false,
+      "permissions": ["CAMERA"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "ios": {
+      "bundleIdentifier": "com.dianeo.mobile.demo"
+    },
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "DIANEO potrebuje fotoaparát na fotografie jedál, čítanie etikiet a skenovanie čiarových kódov.", "recordAudioAndroid": false }],
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store"
+    ],
+    "updates": { "enabled": false }
+  }
+}

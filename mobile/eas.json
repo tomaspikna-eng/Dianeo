@@ -1,0 +1,13 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://NAZOV-PROJEKTU.vercel.app",
+        "EXPO_PUBLIC_APP_TOKEN": "SEM-VLOZ-APP-TOKEN-ROVNAKY-AKO-VO-VERCELI"
+      }
+    }
+  }
+}
