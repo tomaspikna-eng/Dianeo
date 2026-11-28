@@ -1,7 +1,17 @@
-# DIANEO WEB 0.1.0 – lokálny uzavretý pilot
+# DIANEO WEB 0.1.0 – uzavretý pilot
 
 Frontend: HTML, CSS, JavaScript. GitHub slúži iba na verzovanie.
-Backend: existujúci Supabase. Žiadny webhosting ani APK build.
+Backend: existujúci Supabase. Hosting: GitHub Pages (len statické súbory).
+
+## Verejná adresa (GitHub Pages)
+Repozitár je verejný a web sa zverejňuje cez GitHub Pages z vetvy main:
+https://tomaspikna-eng.github.io/Dianeo/  (koreňová stránka presmeruje do web/)
+Každý commit do main sa zverejní automaticky do pár minút.
+V mobile: otvor adresu v Chrome (Android) alebo Safari (iPhone) a zvoľ
+„Pridať na plochu“. DIANEO sa potom otvára ako aplikácia na celú obrazovku.
+Bezpečnostné pravidlá (CSP) sú v index.html, lebo GitHub Pages nedovoľuje
+vlastné hlavičky. Frontend obsahuje iba verejný publishable key Supabase,
+prístup k údajom chráni prihlásenie, RLS a schválenie v dianeo_pilot_members.
 
 ## Spustenie na notebooku
 GitHub Desktop: Fetch origin / Pull origin. Repository > Show in Explorer.
