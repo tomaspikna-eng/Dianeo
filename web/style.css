@@ -94,3 +94,45 @@ header{border-bottom:1px solid var(--hair);background:rgba(7,8,10,.94);backdrop-
 .hero-preview .metrics{grid-template-columns:1fr!important}
 .hero-preview .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab left" "val val" "bar bar";row-gap:6px;padding:10px 2px}
 .hero-preview .mval{font-size:1.4rem}
+/* ===== ostatné obrazovky v štýle hodiniek ===== */
+.track{height:8px;border-radius:1px;background:#1b1e23}.track>i{border-radius:0}
+.entry-icon{border-radius:3px;width:34px;height:34px}
+.entry-top .value{font-family:var(--num);font-size:1.6rem!important}
+.entry-top .unit{font-family:var(--num);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+/* Denník */
+.date-nav button{border-radius:4px;width:46px}
+.date-nav h2{font-size:1.7rem;text-transform:uppercase;line-height:1}
+.strip{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.strip>div+div{border-left:1px solid var(--hair)}
+.strip b{font-family:var(--num);font-size:clamp(1.15rem,5vw,1.55rem);font-weight:700}
+.strip small{font:600 .66rem var(--num);letter-spacing:.12em;text-transform:uppercase}
+.timeline{gap:12px}
+.timeline>time{font:700 .95rem var(--num);color:var(--txt);letter-spacing:.04em;padding-top:14px;border-right:2px solid var(--line);align-self:stretch;margin-bottom:-11px}
+.timeline>.card{background:transparent;border:0;border-bottom:1px solid var(--hair);border-left:3px solid var(--teal);border-radius:0;padding:10px 4px 12px 12px}
+.timeline>.card:has(.food-icon){border-left-color:var(--orange)}
+.entry-details{border-top:1px solid var(--hair)}
+.entry-details .strip{background:transparent}
+/* Prehľad */
+.stats{gap:0;border-top:1px solid var(--line);padding-top:10px}
+.stats>*+*{border-left:1px solid var(--hair);padding-left:12px}
+.stats b{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1}
+.stats small{font:600 .66rem var(--num);letter-spacing:.14em;text-transform:uppercase}
+.chart i{border-radius:1px 1px 0 0}
+.chart .threshold{border-top:1px dashed var(--orange)}
+.chart-labels span{font:600 .68rem var(--num);letter-spacing:.1em;text-transform:uppercase}
+.nutrow{grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}
+.nutrow>span:first-child{font:700 .78rem var(--num);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nutrow b{font-family:var(--num);font-size:1.15rem;font-weight:700}
+.output{border-left:3px solid var(--teal);padding-left:12px}
+/* Nákup */
+.checkrow{padding:12px 0;border-top:1px solid var(--hair)}
+.checkrow input{accent-color:var(--teal);border-radius:2px}
+.checkrow .grow{font-size:1rem}
+/* Scanner */
+.camera{border-radius:6px;background:#050607}
+.qty input{font-family:var(--num);font-size:1.3rem;font-weight:700;text-align:center}
+dialog{border-radius:8px;border-color:var(--line);background:#0c0e11}
+dialog h2{font-size:1.5rem;text-transform:uppercase}
+#toast{border-radius:4px;background:#1d2126;border-left:3px solid var(--teal);font-family:var(--num);letter-spacing:.06em}
+@media(max-width:350px){.nutrow{grid-template-columns:6em minmax(0,1fr) 5.5em}}
+label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--txt)}
