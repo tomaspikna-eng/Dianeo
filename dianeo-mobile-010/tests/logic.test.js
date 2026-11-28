@@ -1,0 +1,7 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {scale,totals,summarize,report,num,escapeHTML,dayKey}=require('../logic');
+test('scaled serving preserves zero and unknown',()=>{let n=scale({kcal:200,carbs_g:0,sugars_g:null},150);assert.equal(n.kcal,300);assert.equal(n.carbs_g,0);assert.equal(n.sugars_g,null)});
+test('empty numeric field is unknown',()=>{assert.equal(num(''),null);assert.equal(num('6,2'),6.2)});
+test('unknown nutrient does not become zero in total',()=>{assert.equal(totals([{type:'food',nutrients:{kcal:50}},{type:'food',nutrients:{kcal:100}}]).kcal,150);assert.equal(totals([{type:'food',nutrients:{kcal:50}},{type:'food',nutrients:{kcal:null}}]).kcal,null)});
+test('average uses recorded days only and excludes old records',()=>{const now=new Date(2026,10,28,12);const rows=[{type:'food',at:now.toISOString(),nutrients:{kcal:500}},{type:'glucose',at:now.toISOString(),value:6},{type:'glucose',at:new Date(2026,9,1).toISOString(),value:10}];const s=summarize(rows,7,now);assert.equal(s.foodDays,1);assert.equal(s.avg.kcal,500);assert.equal(s.glucoseAvg,6);assert.equal(s.avg.sugars_g,null);assert.match(report(s,{goals:{kcal:600}}),/100 kcal pod cieľom/)});
+test('no data does not produce glucose statistic',()=>{let s=summarize([],30);assert.equal(s.glucoseAvg,null);assert.equal(s.avg.kcal,null)});
+test('PDF text escape',()=>assert.equal(escapeHTML('<x> & "'), '&lt;x&gt; &amp; &quot;'));
