@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+android/
+ios/
+backend/
+.git/
+*.apk
+*.aab
+*.zip
+.env*
+**/.env*
+**/.pairing
+**/credentials.json
+**/*.jks
+**/*.keystore
