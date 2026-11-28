@@ -1,0 +1,48 @@
+name: DIANEO Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dianeo-android-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: dianeo-mobile-010
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Check Expo dependencies
+        run: npx expo install --check
+      - name: Run unit tests
+        run: npm test
+      - name: Set up EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build signed Android APK
+        run: eas build --platform android --profile preview --non-interactive --wait --freeze-credentials
+      - name: Installation link
+        run: echo "[DIANEO APK builds](https://expo.dev/accounts/korgon/projects/dianeo-mobile/builds)" >> "$GITHUB_STEP_SUMMARY"
