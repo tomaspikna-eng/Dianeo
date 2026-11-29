@@ -154,3 +154,4 @@ label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,
 .chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--teal)}
 .chk:has(input:checked){border-color:var(--teal);background:#0b2522}
 .chk.remember{display:flex!important;width:100%;box-sizing:border-box;margin:4px 0 12px}
+.google:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;text-transform:none;letter-spacing:0;font:600 1rem "Saira",system-ui,sans-serif}
