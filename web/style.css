@@ -136,3 +136,4 @@ dialog h2{font-size:1.5rem;text-transform:uppercase}
 #toast{border-radius:4px;background:#1d2126;border-left:3px solid var(--teal);font-family:var(--num);letter-spacing:.06em}
 @media(max-width:350px){.nutrow{grid-template-columns:6em minmax(0,1fr) 5.5em}}
 label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--txt)}
+#toast{pointer-events:none}
