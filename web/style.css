@@ -137,3 +137,12 @@ dialog h2{font-size:1.5rem;text-transform:uppercase}
 @media(max-width:350px){.nutrow{grid-template-columns:6em minmax(0,1fr) 5.5em}}
 label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--txt)}
 #toast{pointer-events:none}
+.mbar.none{background:transparent}
+.insight{padding:12px 0 12px 14px;border-top:1px solid var(--hair);border-left:3px solid var(--line)}
+.insight.change{border-left-color:var(--orange)}.insight.ok{border-left-color:var(--teal)}
+.insight b{font:700 1.05rem var(--num);letter-spacing:.04em;text-transform:uppercase}
+.insight p{margin:4px 0 0;color:var(--txt)}
+.insights>.mbar{margin:10px 0 6px}
+.tip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#1c1206;border:1px solid #3a2208;border-left:3px solid var(--orange);border-radius:4px;padding:13px 14px;color:var(--txt);font:500 .95rem "Saira",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.tip b{font:700 1rem var(--num);letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}.tip span{margin-left:auto;font:700 .85rem var(--num);letter-spacing:.08em;color:var(--orange)}
+.tip b{white-space:nowrap}
