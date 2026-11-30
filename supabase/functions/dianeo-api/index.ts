@@ -12,8 +12,10 @@ const list=(x:any)=>Array.isArray(x)?x:x&&typeof x==="object"?[x]:[];
 const adminHeaders={apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"};
 class ProviderError extends Error {code:string;http:number;constructor(code:string,message:string,http=502){super(message);this.code=code;this.http=http}}
 const CLAUDE_VERSION="2026-10-21";
+function claudeHeaders(key:string){const workspace=env("ANTHROPIC_WORKSPACE_ID");return {"x-api-key":key,"anthropic-version":CLAUDE_VERSION,"Content-Type":"application/json",...(workspace?{"anthropic-workspace-id":workspace}:{})};}
 function classifyClaude400(message:string){
  const m=message.toLowerCase();
+ if(/not scoped to a workspace|must include the anthropic-workspace-id|anthropic-workspace-id header/.test(m))return ["CLAUDE_WORKSPACE_REQUIRED","Claude vyžaduje správne ID workspace. Nastav ANTHROPIC_WORKSPACE_ID v Supabase Secrets."];
  if(/credit balance|insufficient credit|spend limit|billing|payment required/.test(m))return ["CLAUDE_BILLING","Claude: skontroluj kredit a limit výdavkov v Anthropic Console."];
  if(/anthropic-version|api version|version header/.test(m))return ["CLAUDE_VERSION","Claude odmietol verziu API."];
  if(/max_tokens|thinking|output_config|effort/.test(m))return ["CLAUDE_PARAMETERS","Claude odmietol parametre generovania."];
@@ -38,7 +40,7 @@ async function providerCall(provider:string,prompt:string,image:string|null){
  const c=configs[provider];if(!c)throw Error("Neznámy poskytovateľ.");const key=env(c.key),model=env(c.model);
  if(!key||!model)throw Error("Poskytovateľ ešte nie je nakonfigurovaný na serveri (kľúč a názov modelu).");
  let j:any,out="",input:any=null,output:any=null;
- if(provider==="claude"){j=await fetchJSON("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"x-api-key":key,"anthropic-version":CLAUDE_VERSION,"Content-Type":"application/json"},body:JSON.stringify({model,max_tokens:2500,messages:[{role:"user",content:[{type:"text",text:prompt},...(image?[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:image}}]:[])]}]})},65000);out=j.content?.filter((x:any)=>x.type==="text").map((x:any)=>x.text).join("\n")||"";input=j.usage?.input_tokens;output=j.usage?.output_tokens;}
+ if(provider==="claude"){j=await fetchJSON("https://api.anthropic.com/v1/messages",{method:"POST",headers:claudeHeaders(key),body:JSON.stringify({model,max_tokens:2500,messages:[{role:"user",content:[{type:"text",text:prompt},...(image?[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:image}}]:[])]}]})},65000);out=j.content?.filter((x:any)=>x.type==="text").map((x:any)=>x.text).join("\n")||"";input=j.usage?.input_tokens;output=j.usage?.output_tokens;}
  else if(provider==="openai"){j=await fetchJSON("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model,max_completion_tokens:4000,messages:[{role:"user",content:[{type:"text",text:prompt},...(image?[{type:"image_url",image_url:{url:"data:image/jpeg;base64,"+image}}]:[])]}]})},65000);out=j.choices?.[0]?.message?.content||"";input=j.usage?.prompt_tokens;output=j.usage?.completion_tokens;}
  else{j=await fetchJSON("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"x-goog-api-key":key,"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt},...(image?[{inline_data:{mime_type:"image/jpeg",data:image}}]:[])]}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:4096}})},65000);out=j.candidates?.[0]?.content?.parts?.map((x:any)=>x.text||"").join("")||"";input=j.usageMetadata?.promptTokenCount;output=j.usageMetadata?.candidatesTokenCount;}
  if(typeof out!=="string"||!out.trim())throw Error("Model nevrátil použiteľnú odpoveď.");
@@ -59,7 +61,7 @@ Deno.serve(async(req)=>{
   if(!body||typeof body!=="object"||Array.isArray(body))return reply({error:"Neplatná požiadavka."},400);const op=body.operation,provider=text(body.provider,20)||"claude";if(op==="diagnostics"&&body.verify_claude===true){
     operation="diagnostics";source="claude";
     if(!configReady("claude"))return reply({error:"Chýba Claude kľúč alebo model.",code:"CONFIG_MISSING"},503);
-    const v=await fetchJSON("https://api.anthropic.com/v1/messages/count_tokens",{method:"POST",headers:{"x-api-key":env("ANTHROPIC_API_KEY"),"anthropic-version":CLAUDE_VERSION,"Content-Type":"application/json"},body:JSON.stringify({model:env("ANTHROPIC_MODEL"),messages:[{role:"user",content:"Test"}]})},15000);
+    const v=await fetchJSON("https://api.anthropic.com/v1/messages/count_tokens",{method:"POST",headers:claudeHeaders(env("ANTHROPIC_API_KEY")),body:JSON.stringify({model:env("ANTHROPIC_MODEL"),messages:[{role:"user",content:"Test"}]})},15000);
     if(!Number.isFinite(v?.input_tokens))throw new ProviderError("UPSTREAM_RESPONSE","Claude nevrátil platný výsledok testu.");
     return reply({verified:true,note:"Claude prijal kľúč a model pri bezplatnom počítaní tokenov. Generovanie obrázkového výstupu zatiaľ neoverené."});
   }if(op==="diagnostics")return reply({configured:{claude:configReady("claude"),openai:configReady("openai"),gemini:configReady("gemini"),fatsecret:configReady("fatsecret")},note:"Prítomnosť konfigurácie nie je test platnosti kľúčov."});if(!["barcode","search","food","photo","label","report","meal_plan","shopping"].includes(op))return reply({error:"Neznáma operácia."},400);
