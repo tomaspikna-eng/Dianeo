@@ -155,3 +155,6 @@ label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,
 .chk:has(input:checked){border-color:var(--teal);background:#0b2522}
 .chk.remember{display:flex!important;width:100%;box-sizing:border-box;margin:4px 0 12px}
 .google:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;text-transform:none;letter-spacing:0;font:600 1rem "Saira",system-ui,sans-serif}
+
+/* Diary filters keep the requested order on narrow screens. */
+.diary-filters{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.diary-filters button{flex:1 0 auto;white-space:nowrap;min-width:0;padding-inline:8px;font-size:.85rem}
