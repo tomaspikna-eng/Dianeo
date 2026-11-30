@@ -1,6 +1,6 @@
-# DIANEO WEB 0.1.0 – uzavretý pilot
+# DIANEO WEB 0.1.1 – uzavretý pilot
 
-Frontend: HTML, CSS, JavaScript. GitHub slúži iba na verzovanie.
+Frontend: HTML, CSS, JavaScript. GitHub slúži na verzovanie a statický hosting.
 Backend: existujúci Supabase. Hosting: GitHub Pages (len statické súbory).
 
 ## Verejná adresa (GitHub Pages)
@@ -18,9 +18,9 @@ GitHub Desktop: Fetch origin / Pull origin. Repository > Show in Explorer.
 Otvor priečinok web a dvakrát klikni na start-local.bat.
 Prehliadač sa otvorí na http://127.0.0.1:8765.
 Server používa existujúci Python 3, bez npm a ďalších balíkov.
-Podáva výhradne index.html, style.css a app.js, bez výpisu priečinkov.
+Podáva iba explicitne povolené frontendové súbory vrátane manifestu a ikon, bez výpisu priečinkov.
 Frontend obsahuje len verejný publishable key Supabase.
-Pri obnovení stránky je potrebné znovu sa prihlásiť.
+Relácia sa štandardne drží v pamäti; voliteľne v sessionStorage pre obnovenie karty. Starý token v localStorage sa odstráni. Odhlásenie vyčistí reláciu. SessionStorage nie je ochrana pred XSS.
 
 ## Mobilné testovanie v lokálnej sieti
 Layout je responzívny. Pre skutočný mobilný test bez externého hostingu
@@ -55,6 +55,8 @@ FatSecret podmienky ukladania údajov treba potvrdiť pred reálnym použitím.
 ## Overenie
 Prihlásenie, fotoaparát, EAN, externé API a reálne výstupy zatiaľ
 neboli end-to-end overené. Ručný EAN je dostupný; foto detekcia závisí
-od podpory BarcodeDetector. PDF cez tlačový náhľad. Automatické
-notifikácie zatiaľ nie sú implementované.
+od podpory BarcodeDetector. PDF cez tlačový náhľad. Upozornenia v aplikácii sa počítajú z aktuálnych údajov; nejde o push notifikácie.
 Pôvodný mobilný projekt a potravinový katalóg zostávajú zachované.
+
+## Stabilizácia 0.1.1
+V Denníku používateľ potvrdí úplnosť dňa až po evidovaní všetkých jedál a nápojov. Zmena jedla zneplatní potvrdenie. Súhrny príjmu používajú iba potvrdené dni; odporúčania potrebujú aspoň 14 ukončených potvrdených dní s príslušnou živinou. Pri zadaných alergiách, intoleranciách alebo preferenciách sú konkrétne automatické návrhy dočasne pozastavené do overenia kontrolnej vrstvy. Nejde o garanciu bezpečnosti potravín. Google Login zostáva vypnutý. Reálne API a zariadenia vyžadujú end-to-end testovanie.
