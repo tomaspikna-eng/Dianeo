@@ -1,0 +1,2 @@
+alter table public.dianeo_profiles add column if not exists confirmed_food_days jsonb not null default '{}'::jsonb check (jsonb_typeof(confirmed_food_days) = 'object' and octet_length(confirmed_food_days::text) <= 40000);
+comment on column public.dianeo_profiles.confirmed_food_days is 'User-confirmed complete food days, keyed by local calendar date with a content fingerprint. Invalidated by changes to the recorded meals.';
