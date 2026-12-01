@@ -72,5 +72,5 @@ window.confirm=m=>oc(tr(String(m)));window.alert=m=>oa(tr(String(m)));window.pro
 const base=(document.currentScript&&document.currentScript.src)?new URL("i18n/",document.currentScript.src).href:"i18n/";
 const ready=new Promise(r=>{if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",r);else r()});
 const fail=setTimeout(()=>document.documentElement.classList.remove("i18n-wait"),2500);
-fetch(base+lang+".json?v=4").then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{D=d||{};return ready}).then(()=>{clearTimeout(fail);start()});
+fetch(base+lang+".json?v=5").then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{D=d||{};return ready}).then(()=>{clearTimeout(fail);start()});
 })();

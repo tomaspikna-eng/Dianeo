@@ -15,6 +15,7 @@ const CLAUDE_VERSION="2026-10-21";
 import {stripeReady,checkout,portal,cancelNow} from "./stripe.ts";
 const LANGS:Record<string,string>={sk:"slovenčina",cs:"čeština",en:"English",de:"Deutsch",fr:"français",es:"español",pl:"polski"};
 async function subOf(uid:string){const r=await fetchJSON(url+"/rest/v1/dianeo_subscriptions?select=*&user_id=eq."+encodeURIComponent(uid),{headers:adminHeaders});return Array.isArray(r)?r[0]||null:null}
+async function trialLeft(uid:string){const r=await fetchJSON(url+"/rest/v1/rpc/dianeo_trial_left",{method:"POST",headers:adminHeaders,body:JSON.stringify({p_user:uid})});return Number(r)||0}
 async function hasUltra(uid:string){const r=await fetchJSON(url+"/rest/v1/rpc/dianeo_has_ultra",{method:"POST",headers:adminHeaders,body:JSON.stringify({p_user:uid})});return r===true}
 function claudeHeaders(key:string){const workspace=env("ANTHROPIC_WORKSPACE_ID");return {"x-api-key":key,"anthropic-version":CLAUDE_VERSION,"Content-Type":"application/json",...(workspace?{"anthropic-workspace-id":workspace}:{})};}
 function classifyClaude400(message:string){
@@ -74,7 +75,7 @@ Deno.serve(async(req)=>{
     if(!Number.isFinite(v?.input_tokens))throw new ProviderError("UPSTREAM_RESPONSE","Claude nevrátil platný výsledok testu.");
     return reply({verified:true,note:"Claude prijal kľúč a model pri bezplatnom počítaní tokenov. Generovanie obrázkového výstupu zatiaľ neoverené."});
   }if(op==="diagnostics")return reply({configured:{claude:configReady("claude")},note:"Prítomnosť konfigurácie nie je test platnosti kľúčov."});if(!["barcode","search","food","photo","label","report","meal_plan","shopping"].includes(op))return reply({error:"Neznáma operácia."},400);
-  if(!(await hasUltra(user.id)))return reply({error:"Táto funkcia je súčasťou GLYMEQ ULTRA.",code:"ULTRA_REQUIRED"},402);
+  if(!(await hasUltra(user.id))){const left=["photo","label","barcode","search"].includes(op)?await trialLeft(user.id):0;if(left<=0)return reply({error:"Táto funkcia je súčasťou GLYMEQ ULTRA.",code:"ULTRA_REQUIRED"},402)}
   if(op==="food")return reply({error:"Aktualizuj aplikáciu. Ručné rozpoznávanie už používa textový vstup.",code:"CLIENT_UPDATE_REQUIRED"},409);
   const ai=true;operation=op;source=provider;
   if(ai&&body.consent!==true)return reply({error:"Odoslanie údajov musíš potvrdiť. Ak sa potvrdenie nezobrazuje, aktualizuj aplikáciu.",code:"CONSENT_REQUIRED"},400);
