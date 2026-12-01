@@ -29,7 +29,7 @@ const avg=arr=>arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;
 const clamp=x=>Math.min(100,Math.max(0,x));
 let claudeCheck="",apiDiagnostics=null,unitQ=null,auth=null,user=null,profile={},entries=[],shop=[],outputs=[],page="home",offset=0,filter="all",expanded="",period=7,shopDays=7,planDays=7,scanMode="photo",provider="claude",draft=[],draftTime="",draftMeal="Raňajky",draftNotes="",editId=null,scanHint="",searchResults=[],busy=false,cardEdit=false,generatedPlan=false,toastTimer,refreshing=null;
 function tell(s){const t=$("#toast");t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,5500)}
-const GOOGLE=false;
+const GOOGLE=true;
 const formOpened={};let loginFails=0,loginLockUntil=0;
 function mountForm(id){formOpened[id]=Date.now()}
 function botCheck(f,id){if(String(new FormData(f).get("website")||"").trim())return "Požiadavku sa nepodarilo spracovať.";if(Date.now()-(formOpened[id]||0)<2500)return "Vyplnenie bolo príliš rýchle. Skús to znova o chvíľu.";return ""}
