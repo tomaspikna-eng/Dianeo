@@ -203,3 +203,10 @@ button.danger{color:#f87171;border-color:#f8717199}
 .lang-menu .flag{border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .lang-corner{position:absolute;top:14px;right:14px;z-index:20}
 .login,.legal-page{position:relative}
+.bill-toggle{display:inline-flex;align-items:center;gap:12px;justify-self:start}
+.bill-toggle [data-interval-btn]{background:none;border:0;padding:6px 2px;min-height:40px;font-family:var(--num);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;color:var(--muted);cursor:pointer}
+.bill-toggle [data-interval-btn].on{color:var(--txt)}
+.bill-toggle .switch{position:relative;width:58px;height:32px;min-height:32px;padding:0;border-radius:999px;border:1px solid var(--line);background:#1b1f26;cursor:pointer;transition:background .2s}
+.bill-toggle .switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--teal);transition:transform .2s}
+.bill-toggle .switch.on{background:#2a1d45;border-color:#A970FF}
+.bill-toggle .switch.on i{transform:translateX(26px);background:#A970FF}
