@@ -5,9 +5,9 @@
 /* Dotykové ovládanie: ciele aspoň 44 px */
 @media(pointer:coarse),(max-width:1023px){.pill{min-height:44px;padding:9px 14px}.checkrow input{width:26px;height:26px}.checkrow .icon{min-height:44px;width:44px}.landing-links a{display:inline-block;padding:12px 6px}}
 /* Počítač: bočná navigácia namiesto spodnej lišty, širší obsah */
-@media(min-width:1024px){#app:not([hidden]){display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto 1fr;max-width:1320px;min-height:100dvh}#app>header{grid-column:1/-1;padding:10px 28px}#app>nav{grid-column:1;grid-row:2;position:sticky;top:62px;left:auto;bottom:auto;transform:none;width:auto;align-self:start;height:calc(100dvh - 62px);display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:transparent;border-top:0;border-right:1px solid var(--line)}#app>nav button{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:48px;border-radius:12px;font-size:.95rem;text-align:left}#app>nav button:hover{background:#15171a;color:var(--txt)}#app>nav button.active{background:#0f2a28;color:var(--teal)}#screen{grid-column:2;grid-row:2;padding:28px 36px 48px}#toast{bottom:32px}}
+@media(min-width:1024px){#app:not([hidden]){display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto 1fr;max-width:1320px;min-height:100dvh}#app>header{grid-column:1/-1;padding:10px 28px}#app>nav{grid-column:1;grid-row:2;position:sticky;top:62px;left:auto;bottom:auto;transform:none;width:auto;align-self:start;height:calc(100dvh - 62px);display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:transparent;border-top:0;border-right:1px solid var(--line)}#app>nav button{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:48px;border-radius:12px;font-size:.95rem;text-align:left}#app>nav button:hover{background:#15171a;color:var(--txt)}#app>nav button.active{background:#0e2a1c;color:var(--teal)}#screen{grid-column:2;grid-row:2;padding:28px 36px 48px}#toast{bottom:32px}}
 /* ===== ŠPORTOVÉ HODINKY – vizuálny štýl DIANEO ===== */
-:root{--bg:#07080a;--card:#0e1013;--field:#0a0b0d;--line:#23262b;--hair:#181a1e;--txt:#eef0f2;--muted:#8d949d;--teal:#2ed3bf;--orange:#ff8a1f;--blue:#4da3ff;--yellow:#f4cf4a;--purple:#b48cff;--coral:#ff7d66;--green:#6fd08c;--num:"Saira Condensed","Roboto Condensed","Arial Narrow","Liberation Sans Narrow",sans-serif}
+:root{--bg:#07080a;--card:#0e1013;--field:#0a0b0d;--line:#23262b;--hair:#181a1e;--txt:#eef0f2;--muted:#8d949d;--teal:#2bd67b;--orange:#ff8a1f;--blue:#4da3ff;--yellow:#f4cf4a;--purple:#b48cff;--coral:#ff7d66;--green:#6fd08c;--num:"Saira Condensed","Roboto Condensed","Arial Narrow","Liberation Sans Narrow",sans-serif}
 html{font-family:"Saira","Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg)}
 h1{font-family:var(--num);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.9rem;line-height:1}
 h2{font-family:var(--num);font-weight:700;letter-spacing:.01em;font-size:1.3rem}
@@ -39,7 +39,7 @@ header{border-bottom:1px solid var(--hair);background:rgba(7,8,10,.94);backdrop-
 .dial{width:100%;height:100%;display:block}
 .dial path{fill:none;stroke-linecap:round}
 .dial-track{stroke:#1b1e23;stroke-width:14}
-.dial-zone{stroke:rgba(46,211,191,.38);stroke-width:14;stroke-linecap:butt!important}
+.dial-zone{stroke:rgba(43,214,123,.38);stroke-width:14;stroke-linecap:butt!important}
 .dial-value{stroke-width:14}
 .dial-dot{stroke:var(--bg);stroke-width:4}
 .dial-ticks line{stroke:#3a3f46;stroke-width:1.5}
@@ -48,11 +48,11 @@ header{border-bottom:1px solid var(--hair);background:rgba(7,8,10,.94);backdrop-
 .dial-num{font-size:clamp(4rem,22vw,5.6rem);line-height:.9;font-variant-numeric:tabular-nums}
 .dial-unit{font:600 .82rem var(--num);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
 .dial-state{margin-top:10px;font:700 .82rem var(--num);letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:3px;background:#16191d;color:var(--muted)}
-.dial-state.in{background:#0b302c;color:var(--teal)}.dial-state.high{background:#3a2208;color:var(--orange)}.dial-state.low{background:#0e2440;color:var(--blue)}
+.dial-state.in{background:#0b2e1c;color:var(--teal)}.dial-state.high{background:#3a2208;color:var(--orange)}.dial-state.low{background:#0e2440;color:var(--blue)}
 .instrument-side{display:grid;gap:8px;align-content:start}
 .dl-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
 .dayline{width:100%;height:96px;display:block}
-.dl-zone{fill:rgba(46,211,191,.10)}
+.dl-zone{fill:rgba(43,214,123,.10)}
 .dl-grid{stroke:#1a1d21;stroke-width:1}
 .dl-label{fill:#6c727a;font:600 9px var(--num);text-anchor:middle;letter-spacing:.08em}
 .dl-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -70,7 +70,7 @@ header{border-bottom:1px solid var(--hair);background:rgba(7,8,10,.94);backdrop-
 .mlab{grid-area:lab}.mval{grid-area:val}.mbar,.mseg{grid-area:bar}.mleft{grid-area:left}.mrow{grid-template-areas:"lab val bar left"}
 @media(max-width:430px){.mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "val left" "bar bar";row-gap:6px}}
 @media(min-width:760px){.instrument{grid-template-columns:300px minmax(0,1fr);align-items:center;gap:28px}.dial-wrap{margin:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
-@media(min-width:1024px){#app>nav button.active{background:#0c2724}#app>nav button.active::before{top:10px;bottom:10px;left:0;right:auto;width:3px;height:auto}}
+@media(min-width:1024px){#app>nav button.active{background:#0c2619}#app>nav button.active::before{top:10px;bottom:10px;left:0;right:auto;width:3px;height:auto}}
 /* úvodná stránka */
 .landing h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:.92;letter-spacing:0}
 .hero-motto{font-family:var(--num);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -89,7 +89,7 @@ header{border-bottom:1px solid var(--hair);background:rgba(7,8,10,.94);backdrop-
 .landing-cta h2{font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;line-height:.95}
 .landing-cta .muted{color:#3d2408}
 .landing-cta .primary{background:#07080a;color:#fff}
-.hero-preview{background:#050607;border:1px solid var(--line);border-radius:28px;padding:18px 18px 22px;box-shadow:0 30px 80px rgba(46,211,191,.08)}
+.hero-preview{background:#050607;border:1px solid var(--line);border-radius:28px;padding:18px 18px 22px;box-shadow:0 30px 80px rgba(43,214,123,.08)}
 .hero-preview .dial-wrap{width:min(100%,260px)}
 .hero-preview .metrics{grid-template-columns:1fr!important}
 .hero-preview .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab left" "val val" "bar bar";row-gap:6px;padding:10px 2px}
@@ -152,9 +152,13 @@ label input,label select,label textarea{font:500 1rem "Saira","Segoe UI",Roboto,
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .chk{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:4px;background:var(--field);cursor:pointer;font:500 .95rem "Saira",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--txt)}
 .chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--teal)}
-.chk:has(input:checked){border-color:var(--teal);background:#0b2522}
+.chk:has(input:checked){border-color:var(--teal);background:#0b2417}
 .chk.remember{display:flex!important;width:100%;box-sizing:border-box;margin:4px 0 12px}
 .google:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;text-transform:none;letter-spacing:0;font:600 1rem "Saira",system-ui,sans-serif}
 
 /* Diary filters keep the requested order on narrow screens. */
 .diary-filters{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.diary-filters button{flex:1 0 auto;white-space:nowrap;min-width:0;padding-inline:8px;font-size:.85rem}
+
+:root{--purple:#a970ff}
+.brand .mark{flex-shrink:0;margin-right:6px}.brand{display:inline-flex;align-items:center}.bq{color:var(--purple)}
+.brand .bq{color:var(--purple)!important}.brand{gap:0}
