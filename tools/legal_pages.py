@@ -99,10 +99,10 @@ def page(fname, title, body):
         cells = _re.findall(r"<td>(.*?)</td>", m.group(0), flags=_re.S)
         return "<tr>" + "".join(f'<td data-l="{heads[i]}">{c}</td>' for i, c in enumerate(cells)) + "</tr>"
     body = _re.sub(r"<tr><td>.*?</tr>", lab, body, flags=_re.S)
-    html = (head.format(title=title) + "<script src=\"i18n.js?v=2\"></script></head>\n<body class=\"legal-page\"><main class=\"legal\">"
+    html = (head.format(title=title) + "<script src=\"i18n.js?v=3\"></script></head>\n<body class=\"legal-page\"><div class=\"lang-corner\" data-lang-slot></div><main class=\"legal\">"
             f"<a class=\"brand legal-brand\" href=\"./\">{mark}GLYME<span class=\"bq\">Q</span></a>"
             + body +
-            "<p class=\"legal-nav\"><a href=\"./\">← Späť do GLYMEQ</a> · <a href=\"ochrana-osobnych-udajov.html\">Ochrana osobných údajov</a> · <a href=\"podmienky-pouzivania.html\">Podmienky používania</a> <span data-lang-slot></span></p>"
+            "<p class=\"legal-nav\"><a href=\"./\">← Späť do GLYMEQ</a> · <a href=\"ochrana-osobnych-udajov.html\">Ochrana osobných údajov</a> · <a href=\"podmienky-pouzivania.html\">Podmienky používania</a></p>"
             "</main></body></html>\n")
     (WEB / fname).write_text(html)
 
