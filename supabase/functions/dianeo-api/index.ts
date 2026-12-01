@@ -44,6 +44,13 @@ Deno.serve(async(req)=>{
  try{
   const auth=req.headers.get("authorization")||"";if(!auth.startsWith("Bearer ")||!url||!anon||!service)return reply({error:"Prihlásenie je povinné."},401);
   const ar=await fetch(url+"/auth/v1/user",{headers:{apikey:anon,Authorization:auth},signal:AbortSignal.timeout(10000)});if(!ar.ok)return reply({error:"Neplatná relácia."},401);const user=await ar.json();
+  if(Number(req.headers.get("content-length")||0)<2000){let pre:any=null;try{pre=await req.clone().json()}catch{}if(pre?.operation==="delete_account"){
+    operation="delete_account";if(pre.confirm!=="ZMAZAŤ")return reply({error:"Zmazanie musíš potvrdiť."},400);
+    if(typeof user?.id!=="string"||!/^[0-9a-f-]{36}$/.test(user.id))return reply({error:"Neplatný účet."},400);
+    const d=await fetch(url+"/auth/v1/admin/users/"+user.id,{method:"DELETE",headers:adminHeaders,signal:AbortSignal.timeout(15000)});
+    if(!d.ok){console.warn(JSON.stringify({event:"dianeo_account_delete_failed",status:d.status}));return reply({error:"Účet sa nepodarilo zmazať. Napíš na info@ironcode.site."},502)}
+    console.log(JSON.stringify({event:"dianeo_account_deleted"}));return reply({deleted:true});
+  }}
   const members=await fetchJSON(url+"/rest/v1/dianeo_pilot_members?select=user_id&user_id=eq."+encodeURIComponent(user.id),{headers:adminHeaders});if(!Array.isArray(members)||members.length!==1)return reply({error:"Testovací účet nie je schválený."},403);
   if(Number(req.headers.get("content-length")||0)>2200000)return reply({error:"Príliš veľká požiadavka."},413);
   const raw=await req.text();if(raw.length>2200000)return reply({error:"Príliš veľká požiadavka."},413);let body:any;try{body=JSON.parse(raw)}catch{return reply({error:"Neplatná požiadavka."},400);}
