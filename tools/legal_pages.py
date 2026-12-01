@@ -77,7 +77,7 @@ TERMS = f"""
 <p>GLYMEQ je denník a pomocník pri stravovaní, <b>nie zdravotnícka pomôcka</b>. Neurčuje dávky inzulínu ani iných liekov, nestanovuje diagnózu a nenahrádza glukomer, senzor ani lekára. Odhady živín z umelej inteligencie môžu byť nepresné. Pri nízkej alebo vysokej glykémii postupuj podľa pokynov svojho lekára, v núdzi volaj <b>112</b> alebo <b>155</b>.</p></section>
 <ol class="legal-list">
 <li><b>Služba.</b> GLYMEQ je osobný denník na zaznamenávanie stravy, glykémie, inzulínu a ďalších hodnôt s všeobecnými odporúčaniami k životospráve. Nie je zdravotníckou pomôckou podľa nariadenia (EÚ) 2017/745, neslúži na diagnostiku, liečbu ani na určovanie dávok liekov a nenahrádza odporúčania lekára.</li>
-<li><b>Účet.</b> Na používanie potrebuješ účet a musíš mať viac ako 16 rokov. Prístup do testovacej verzie schvaľuje prevádzkovateľ. Za utajenie hesla zodpovedáš ty. Účet môžeš kedykoľvek zrušiť v profile.</li>
+<li><b>Účet.</b> Na používanie potrebuješ účet a musíš mať viac ako 16 rokov. Účty aktivuje prevádzkovateľ postupne. Za utajenie hesla zodpovedáš ty. Účet môžeš kedykoľvek zrušiť v profile.</li>
 <li><b>Cena.</b> Testovacia verzia je bezplatná. O prípadnom spoplatnení ťa vopred upozorníme a bez tvojho výslovného súhlasu nič nespoplatníme.</li>
 <li><b>Umelá inteligencia.</b> Hodnoty živín z fotografie, etikety, EAN alebo opisu a návrhy jedálnička sú odhady umelej inteligencie a môžu byť nepresné alebo neúplné. Pred uložením ich skontroluj, pri alergénoch vždy over etiketu výrobku.</li>
 <li><b>Testovacia verzia.</b> Služba sa vyvíja, funkcie sa môžu meniť a môže byť dočasne nedostupná. Odporúčame pravidelne si sťahovať svoje údaje.</li>
