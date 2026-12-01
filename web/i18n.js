@@ -11,7 +11,23 @@ function pick(){let s=null;try{s=localStorage.getItem(KEY)}catch{}if(s&&LANGS[s]
 const lang=pick();window.glymeqLang=lang;document.documentElement.lang=lang;
 window.glymeqLangs=LANGS;
 window.glymeqSetLang=function(l){if(!LANGS[l])return;try{localStorage.setItem(KEY,l)}catch{}location.reload()};
-window.glymeqLangSelect=function(cls){return `<label class="lang-select ${cls||""}"><span class="sr-only">Language</span><select data-lang-select aria-label="Language">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===lang?"selected":""}>${k.toUpperCase()} · ${v}</option>`).join("")}</select></label>`};
+const CODE={sk:"SK",cs:"CZ",en:"EN",de:"DE",fr:"FR",es:"ES",pl:"PL"};
+const F=(b)=>`<svg class="flag" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true">${b}</svg>`;
+const FLAGS={
+ sk:F('<rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0b4ea2"/><rect y="13.33" width="30" height="6.67" fill="#ee1c25"/><path d="M6 4.5h7v6.5c0 2.8-2.2 4.4-3.5 5-1.3-.6-3.5-2.2-3.5-5z" fill="#ee1c25" stroke="#fff" stroke-width=".8"/><path d="M9.5 6v7M7.8 8h3.4M7.3 10h4.4" stroke="#fff" stroke-width=".9"/><path d="M6.6 13.4c.8-.9 1.6-.9 2.9-.2 1.3-.7 2.1-.7 2.9.2-.6 1-1.7 1.8-2.9 2.3-1.2-.5-2.3-1.3-2.9-2.3z" fill="#0b4ea2"/>'),
+ cs:F('<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/>'),
+ en:F('<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>'),
+ de:F('<rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/>'),
+ fr:F('<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>'),
+ es:F('<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>'),
+ pl:F('<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/>')};
+const GLOBE='<svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>';
+window.glymeqLangSelect=function(){return `<div class="lang-picker" data-no-i18n><button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / Jazyk">${GLOBE}<span>${CODE[lang]}</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-menu" role="listbox" hidden>${Object.keys(LANGS).map(k=>`<li><button type="button" role="option" data-lang="${k}" aria-selected="${k===lang}" class="${k===lang?"on":""}">${FLAGS[k]}<b>${CODE[k]}</b><span>${LANGS[k]}</span></button></li>`).join("")}</ul></div>`};
+function closeMenus(except){document.querySelectorAll(".lang-picker").forEach(p=>{if(p===except)return;const m=p.querySelector(".lang-menu");if(m&&!m.hidden){m.hidden=true;p.querySelector(".lang-btn").setAttribute("aria-expanded","false")}})}
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-lang]");if(o){e.preventDefault();if(o.dataset.lang===lang)closeMenus();else window.glymeqSetLang(o.dataset.lang);return}
+ const b=e.target.closest&&e.target.closest(".lang-btn");if(b){e.preventDefault();e.stopPropagation();const p=b.closest(".lang-picker"),m=p.querySelector(".lang-menu");closeMenus(p);m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));if(!m.hidden)m.querySelector(".on")?.focus();return}
+ if(!(e.target.closest&&e.target.closest(".lang-menu")))closeMenus()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("[data-lang-select]");if(s)window.glymeqSetLang(s.value)});
 
 // Dátumy a čísla v jazyku používateľa.
@@ -20,7 +36,7 @@ if(lang!=="sk"){const fix=a=>(a===undefined||a===null||/^sk(-SK)?$/i.test(String
  for(const m of ["toLocaleString","toLocaleDateString","toLocaleTimeString"]){const o=Date.prototype[m];Date.prototype[m]=function(a,b){return o.call(this,fix(a),b)}}
  const n=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(a,b){return n.call(this,fix(a),b)};}
 
-function addSwitchers(){document.querySelectorAll("[data-lang-slot]").forEach(el=>{if(!el.querySelector("[data-lang-select]"))el.insertAdjacentHTML("beforeend",window.glymeqLangSelect())})}
+function addSwitchers(){document.querySelectorAll("[data-lang-slot]").forEach(el=>{if(!el.querySelector(".lang-picker"))el.insertAdjacentHTML("beforeend",window.glymeqLangSelect())})}
 if(lang==="sk"){window.glymeqT=s=>s;if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addSwitchers);else addSwitchers();return}
 
 // Kým sa načíta slovník, stránku skryjeme, aby nepreblikla slovenčina.
