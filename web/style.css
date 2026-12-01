@@ -210,3 +210,9 @@ button.danger{color:#f87171;border-color:#f8717199}
 .bill-toggle .switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--teal);transition:transform .2s}
 .bill-toggle .switch.on{background:#2a1d45;border-color:#A970FF}
 .bill-toggle .switch.on i{transform:translateX(26px);background:#A970FF}
+.ins-picker{display:grid;gap:10px}
+.ins-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ins-chips:empty{display:none}
+.ins-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:999px;background:#16261d;border:1px solid #2BD67B55;font-size:.95rem}
+.ins-chip button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:0;background:#0f1a14;color:var(--txt);font-size:1.1rem;line-height:1;cursor:pointer}
+.ins-add{display:grid;grid-template-columns:1fr auto;gap:8px}
