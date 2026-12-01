@@ -5,7 +5,9 @@ const P={EUR:[1.99,23.88],CZK:[49,588],PLN:[7.99,95.88],HUF:[699,8388],RON:[8.99
 const TZ={"Europe/Prague":"CZK","Europe/Warsaw":"PLN","Europe/Budapest":"HUF","Europe/Bucharest":"RON","Europe/Zurich":"CHF","Europe/London":"GBP","Europe/Stockholm":"SEK","Europe/Copenhagen":"DKK","Europe/Oslo":"NOK","Europe/Dublin":"EUR"};
 function region(){const r=String(navigator.language||"").split("-")[1];return r?r.toUpperCase():""}
 function byTz(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(TZ[tz])return TZ[tz];if(/^(America\/|US\/|Pacific\/Honolulu)/.test(tz))return "USD";return "EUR"}
-function currency(){const l=window.glymeqLang||"sk",r=region();
+const CC={CZ:"CZK",PL:"PLN",HU:"HUF",RO:"RON",CH:"CHF",LI:"CHF",GB:"GBP",US:"USD",SE:"SEK",DK:"DKK",NO:"NOK"};
+window.glymeqCurrencyOf=c=>CC[c]||"EUR";
+function currency(){const c=window.glymeqCountry;if(c)return CC[c]||"EUR";const l=window.glymeqLang||"sk",r=region();
  if(l==="sk")return "EUR";if(l==="cs")return "CZK";if(l==="pl")return "PLN";
  if(l==="de"||l==="fr")return r==="CH"?"CHF":"EUR";if(l==="es")return "EUR";
  if(l==="en"){if(r==="GB")return "GBP";if(r==="US")return "USD";const t=byTz();return ["GBP","USD","CHF","SEK","DKK","NOK"].includes(t)?t:"EUR"}
