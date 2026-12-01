@@ -30,6 +30,7 @@ PRIVACY = f"""
 <tr><td>E-mail, heslo (uložené iba ako bezpečný odtlačok), zobrazované meno</td><td>vytvorenie a správa účtu, prihlásenie</td><td>plnenie zmluvy – čl. 6 ods. 1 písm. b) GDPR</td><td>počas existencie účtu</td></tr>
 <tr><td>Údaje o zdraví a životospráve: glykémia, inzulín, krvný tlak a pulz, výška, hmotnosť, vek, typ diabetu, strava a fotografie jedla, alergie, intolerancie a stravovacie preferencie, ciele</td><td>vedenie tvojho denníka, prehľady, výpisy a výživové odporúčania</td><td>tvoj výslovný súhlas – čl. 6 ods. 1 písm. a) a čl. 9 ods. 2 písm. a) GDPR</td><td>do odvolania súhlasu alebo zmazania účtu</td></tr>
 <tr><td>Záznam o udelení súhlasov (čas, verzia textu)</td><td>preukázanie súhlasu</td><td>právna povinnosť – čl. 7 ods. 1 GDPR</td><td>počas existencie účtu</td></tr>
+<tr><td>Predplatné ULTRA: stav a obdobie predplatného, mena, identifikátor zákazníka v Stripe, súhlas so začatím služby</td><td>poskytovanie predplatného, fakturácia</td><td>plnenie zmluvy – čl. 6 ods. 1 písm. b) GDPR; účtovné doklady – právna povinnosť – čl. 6 ods. 1 písm. c) GDPR</td><td>počas predplatného; účtovné doklady 10 rokov</td></tr>
 <tr><td>Technické záznamy: IP adresa, čas prístupu, chybové hlásenia, počty volaní AI</td><td>bezpečnosť, prevádzka, ochrana pred zneužitím</td><td>oprávnený záujem – čl. 6 ods. 1 písm. f) GDPR</td><td>najviac 90 dní, počty volaní počas existencie účtu</td></tr>
 </tbody></table></div>
 <p>Poskytnutie údajov je dobrovoľné. Bez súhlasu so spracúvaním údajov o zdraví však denník nemôže fungovať, preto je podmienkou vytvorenia účtu.</p>
@@ -43,6 +44,7 @@ PRIVACY = f"""
 <ul>
 <li><b>Supabase</b> – databáza a prihlásenie; údaje sú uložené v EÚ (Írsko).</li>
 <li><b>Anthropic</b> (zmluvný partner Anthropic Ireland, Ltd.) – analýza jedla a výživové návrhy; spracúvanie aj v USA.</li>
+<li><b>Stripe</b> (Stripe Payments Europe, Ltd., Írsko) – spracovanie platieb za ULTRA; údaje o platobnej karte vidí iba Stripe, nie my.</li>
 <li><b>Vercel</b> a <b>GitHub</b> (GitHub Pages) – hosting webovej aplikácie; vidia iba technické údaje o prístupe (IP adresa), nie obsah denníka.</li>
 </ul>
 <p>Pri prenose do USA sa uplatňuje rámec ochrany údajov EÚ – USA alebo štandardné zmluvné doložky schválené Európskou komisiou.</p>
@@ -78,9 +80,10 @@ TERMS = f"""
 <ol class="legal-list">
 <li><b>Služba.</b> GLYMEQ je osobný denník na zaznamenávanie stravy, glykémie, inzulínu a ďalších hodnôt s všeobecnými odporúčaniami k životospráve. Nie je zdravotníckou pomôckou podľa nariadenia (EÚ) 2017/745, neslúži na diagnostiku, liečbu ani na určovanie dávok liekov a nenahrádza odporúčania lekára.</li>
 <li><b>Účet.</b> Na používanie potrebuješ účet a musíš mať viac ako 16 rokov. Účty aktivuje prevádzkovateľ postupne. Za utajenie hesla zodpovedáš ty. Účet môžeš kedykoľvek zrušiť v profile.</li>
-<li><b>Cena.</b> Testovacia verzia je bezplatná. O prípadnom spoplatnení ťa vopred upozorníme a bez tvojho výslovného súhlasu nič nespoplatníme.</li>
+<li><b>Cena a predplatné.</b> Základná verzia je bezplatná. GLYMEQ ULTRA je predplatné za 1,99 € mesačne alebo 23,88 € ročne, v iných menách podľa cenníka zobrazeného pred platbou; ceny sú vrátane DPH. Predplatné sa automaticky obnovuje na rovnaké obdobie, kým ho nezrušíš. Zrušiť ho môžeš kedykoľvek v profile cez „Spravovať predplatné“; ULTRA ostane aktívne do konca zaplateného obdobia. Platby spracúva Stripe.</li>
+<li><b>Odstúpenie od zmluvy.</b> Ako spotrebiteľ môžeš od zmluvy odstúpiť do 14 dní od jej uzavretia. Ak pred zaplatením výslovne požiadaš o začatie poskytovania ULTRA ihneď a potvrdíš, že berieš na vedomie stratu práva na odstúpenie, toto právo zaniká v rozsahu, ktorý umožňuje zákon č. 108/2024 Z. z. o ochrane spotrebiteľa.</li>
 <li><b>Umelá inteligencia.</b> Hodnoty živín z fotografie, etikety, EAN alebo opisu a návrhy jedálnička sú odhady umelej inteligencie a môžu byť nepresné alebo neúplné. Pred uložením ich skontroluj, pri alergénoch vždy over etiketu výrobku.</li>
-<li><b>Testovacia verzia.</b> Služba sa vyvíja, funkcie sa môžu meniť a môže byť dočasne nedostupná. Odporúčame pravidelne si sťahovať svoje údaje.</li>
+<li><b>Vývoj služby.</b> Funkcie sa môžu zlepšovať a meniť a služba môže byť dočasne nedostupná. O podstatných zmenách platených funkcií ťa vopred upozorníme. Odporúčame pravidelne si sťahovať svoje údaje.</li>
 <li><b>Zodpovednosť.</b> Prevádzkovateľ nezodpovedá za zdravotné rozhodnutia urobené podľa údajov, odhadov alebo odporúčaní v aplikácii ani za dočasnú nedostupnosť služby. Toto obmedzenie sa nevzťahuje na škodu spôsobenú úmyselne alebo z hrubej nedbanlivosti, na škodu na zdraví a na práva spotrebiteľa, ktoré nemožno zmluvne vylúčiť.</li>
 <li><b>Zakázané použitie.</b> Je zakázané pokúšať sa o prístup k cudzím účtom, narúšať alebo preťažovať službu a automatizovane ju zahlcovať. Pri porušení môže prevádzkovateľ účet zablokovať.</li>
 <li><b>Osobné údaje.</b> Spracúvanie osobných údajov upravujú <a href="ochrana-osobnych-udajov.html">Zásady ochrany osobných údajov</a>.</li>
@@ -96,10 +99,10 @@ def page(fname, title, body):
         cells = _re.findall(r"<td>(.*?)</td>", m.group(0), flags=_re.S)
         return "<tr>" + "".join(f'<td data-l="{heads[i]}">{c}</td>' for i, c in enumerate(cells)) + "</tr>"
     body = _re.sub(r"<tr><td>.*?</tr>", lab, body, flags=_re.S)
-    html = (head.format(title=title) + "</head>\n<body class=\"legal-page\"><main class=\"legal\">"
+    html = (head.format(title=title) + "<script src=\"i18n.js?v=2\"></script></head>\n<body class=\"legal-page\"><main class=\"legal\">"
             f"<a class=\"brand legal-brand\" href=\"./\">{mark}GLYME<span class=\"bq\">Q</span></a>"
             + body +
-            "<p class=\"legal-nav\"><a href=\"./\">← Späť do GLYMEQ</a> · <a href=\"ochrana-osobnych-udajov.html\">Ochrana osobných údajov</a> · <a href=\"podmienky-pouzivania.html\">Podmienky používania</a></p>"
+            "<p class=\"legal-nav\"><a href=\"./\">← Späť do GLYMEQ</a> · <a href=\"ochrana-osobnych-udajov.html\">Ochrana osobných údajov</a> · <a href=\"podmienky-pouzivania.html\">Podmienky používania</a> <span data-lang-slot></span></p>"
             "</main></body></html>\n")
     (WEB / fname).write_text(html)
 
