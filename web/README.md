@@ -20,7 +20,7 @@ Prehliadač sa otvorí na http://127.0.0.1:8765.
 Server používa existujúci Python 3, bez npm a ďalších balíkov.
 Podáva iba explicitne povolené frontendové súbory vrátane manifestu a ikon, bez výpisu priečinkov.
 Frontend obsahuje len verejný publishable key Supabase.
-Relácia sa štandardne drží v pamäti; voliteľne v sessionStorage pre obnovenie karty. Starý token v localStorage sa odstráni. Odhlásenie vyčistí reláciu. SessionStorage nie je ochrana pred XSS.
+Relácia sa štandardne drží v pamäti. Pri výslovnej voľbe Zostať prihlásený na tomto zariadení sa v localStorage uchováva obnovovací token; pri nedostupnom localStorage sa použije sessionStorage. Odhlásenie vyčistí obe úložiská. Pri obnove sa token rotuje; dočasná chyba načítania údajov ho nevymaže. Úložisko prehliadača nechráni pred XSS. Na zdieľanom zariadení túto voľbu nepoužívaj.
 
 ## Mobilné testovanie v lokálnej sieti
 Layout je responzívny. Pre skutočný mobilný test bez externého hostingu
