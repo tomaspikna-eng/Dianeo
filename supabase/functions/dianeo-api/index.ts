@@ -90,11 +90,22 @@ async function catalogMatch(raw:any,item:any,op:string,q:string){
  return catalogItem(row,adjusted);
 }
 
-async function providerCall(provider:string,prompt:string,image:string|null){
+const NUM={type:["number","null"]};
+const SCAN_SCHEMA={type:"object",properties:{items:{type:"array",minItems:1,items:{type:"object",properties:{
+ name:{type:"string"},quantity:{type:"number",description:"množstvo celej zjedenej porcie v jednotke unit"},unit:{type:"string",enum:["g","ml","ks"]},
+ basis:{type:"string",enum:["100g","100ml"],description:"nutrition je vždy na 100 g alebo 100 ml"},grams_per_piece:{type:["number","null"],description:"pri unit ks povinne odhad hmotnosti 1 kusu v g"},
+ portion_kind:{type:"string",enum:["package","slice","piece","other"]},package_weight_explicit:{type:"boolean"},catalog_name:{type:["string","null"]},catalog_brand:{type:["string","null"]},packaging_visible:{type:"boolean"},
+ nutrition:{type:"object",description:"hodnoty na 100 g / 100 ml",properties:{kcal:NUM,carbs_g:NUM,sugars_g:NUM,protein_g:NUM,fat_g:NUM,fiber_g:NUM},required:["kcal","carbs_g","protein_g","fat_g"]}},
+ required:["name","quantity","unit","basis","nutrition"]}},uncertainty:{type:"string"}},required:["items"]};
+function normBasis(b:any,unit:string){const v=String(b??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(v.includes("100ml"))return "100ml";if(v.includes("100g"))return "100g";return unit==="ml"?"100ml":"100g"}
+function objOf(x:any){if(typeof x==="string"){try{return JSON.parse(x)}catch{return null}}return x}
+function whyInvalid(i:any){if(!(n(i.quantity)>0))return "quantity";if(i.unit==="ks"&&!(n(i.grams_per_piece)>0))return "piece";const a=i.nutrition||{};if(n(a.kcal)===null)return "kcal";return "limits"}
+
+async function providerCall(provider:string,prompt:string,image:string|null,schema:any={type:"object",additionalProperties:true}){
  if(provider!=="claude")throw Error("Povolený je iba Claude.");
  const key=env("ANTHROPIC_API_KEY"),model=env("ANTHROPIC_MODEL");
  if(!key||!model)throw Error("Claude ešte nie je nakonfigurovaný na serveri.");
- const tool={name:"odpoved",description:"Vráť výsledok presne v požadovanej JSON štruktúre.",input_schema:{type:"object",additionalProperties:true}};
+ const tool={name:"odpoved",description:"Vráť výsledok presne v požadovanej JSON štruktúre.",input_schema:schema};
  const j=await fetchJSON("https://api.anthropic.com/v1/messages",{method:"POST",headers:claudeHeaders(key),body:JSON.stringify({model,max_tokens:4096,tools:[tool],tool_choice:{type:"tool",name:"odpoved"},messages:[{role:"user",content:[{type:"text",text:prompt+" Výsledok odovzdaj výhradne cez nástroj odpoved."},...(image?[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:image}}]:[])]}]})},65000);
  const input=j.usage?.input_tokens,output=j.usage?.output_tokens;
  let parsed:any=j.content?.find((x:any)=>x.type==="tool_use"&&x.input&&typeof x.input==="object")?.input;
@@ -166,15 +177,16 @@ Deno.serve(async(req)=>{
    const tot:any={input_tokens:0,output_tokens:0,estimated_usd:0};
    const RETRY=" OPRAVA: predchádzajúca odpoveď nebola použiteľná. Každá položka musí mať basis \"100g\" alebo \"100ml\", nutrition prepočítané na 100 g alebo 100 ml (nie na porciu), quantity väčšie ako 0 a pri unit ks aj grams_per_piece.";
    for(let attempt=0;attempt<2&&!result;attempt++){try{
-   const a=await providerCall(provider,prompt+(lang==="sk"?"":" Názvy potravín (name) uveď v jazyku: "+LANGS[lang]+".")+(attempt?RETRY:""),image);for(const k of Object.keys(tot))tot[k]+=n(a.usage?.[k])||0;usage=tot;if(!Array.isArray(a.data?.items)||!a.data.items.length)throw new ProviderError("SCAN_EMPTY","Nepodarilo sa identifikovať potravinu.",422);
+   const a=await providerCall(provider,prompt+(lang==="sk"?"":" Názvy potravín (name) uveď v jazyku: "+LANGS[lang]+".")+(attempt?RETRY:""),image,op==="label"?undefined:SCAN_SCHEMA);if(a.data&&typeof a.data.items==="string")a.data.items=objOf(a.data.items);for(const k of Object.keys(tot))tot[k]+=n(a.usage?.[k])||0;usage=tot;if(!Array.isArray(a.data?.items)||!a.data.items.length)throw new ProviderError("SCAN_EMPTY","Nepodarilo sa identifikovať potravinu.",422);
    const rawItems=list(a.data.items).slice(0,20).filter(x=>x&&typeof x==="object"&&text(x.name).trim());
-   let items=rawItems.map(x=>({name:text(x.name),quantity:op==="label"?100:n(x.quantity),unit:x.unit==="ml"?"ml":op!=="label"&&x.unit==="ks"?"ks":"g",grams_per_piece:op==="label"?null:n(x.grams_per_piece),basis:["100g","100ml"].includes(x.basis)?x.basis:"unknown",source:op==="photo"?"Odhad z fotografie":op==="search"?"Odhad z textu":"Etiketa – odhad čítania",nutrition:!["100g","100ml"].includes(x.basis)?nutrients({}):nutrients(x.nutrition)}));
+   let items=rawItems.map(x=>({name:text(x.name),quantity:op==="label"?100:n(x.quantity),unit:x.unit==="ml"?"ml":op!=="label"&&x.unit==="ks"?"ks":"g",grams_per_piece:op==="label"?null:n(x.grams_per_piece),basis:op==="label"?(["100g","100ml"].includes(x.basis)?x.basis:"unknown"):normBasis(x.basis,x.unit),source:op==="photo"?"Odhad z fotografie":op==="search"?"Odhad z textu":"Etiketa – odhad čítania",nutrition:op==="label"&&!["100g","100ml"].includes(x.basis)?nutrients({}):nutrients(objOf(x.nutrition))}));
+   if(op!=="label")items=items.map(i=>i.unit==="ks"&&i.basis==="100ml"&&n(i.grams_per_piece)>0&&n(i.quantity)>0?{...i,unit:"ml",quantity:Math.round(i.quantity*i.grams_per_piece),grams_per_piece:null}:i.unit==="ml"&&i.basis==="100g"?{...i,basis:"100ml"}:i);
    if(!items.length)throw new ProviderError("SCAN_EMPTY","Nepodarilo sa identifikovať potravinu.",422);
    const notes=[text(a.data.uncertainty,800)||"Skontroluj množstvo a nutričné hodnoty pred uložením."];
    if(op!=="label"){
     const matches=await Promise.allSettled(items.map((item,i)=>catalogMatch(rawItems[i],item,op,q)));
     let imported=false,verified=false,estimatedPiece=false,unavailable=false;
-    items=items.map((item,i)=>{const m=matches[i];if(m.status==="rejected"){unavailable=true;return item}if(!m.value)return item;
+    items=items.map((item,i)=>{const m=matches[i];if(m.status==="rejected"){unavailable=true;return item}if(!m.value||!validReference(m.value))return item;
      const r=m.value;if(r.source.endsWith(" – neoverené"))imported=true;else verified=true;
      if(r.unit==="ks")estimatedPiece=true;
      return r;
@@ -184,7 +196,7 @@ Deno.serve(async(req)=>{
     if(estimatedPiece||items.some(i=>i.unit==="ks"))notes.push("Hmotnosť kusa alebo plátku je predvyplnená; ak nie je overená z etikety, ide o odhad. Váženie nie je povinné.");
     if(unavailable)notes.push("Katalóg nebol dostupný pre všetky položky; zvyšné hodnoty sú odhad.");
    }
-   if(op!=="label"){const bad=items.filter(i=>!validReference(i));if(bad.length){if(attempt===0||bad.length===items.length)throw new ProviderError("SCAN_NUTRITION_INVALID","Rozpoznanie nevrátilo reálne výživové údaje alebo odhad porcie. Skús fotografiu znova alebo zadaj počet kusov v texte.",422);items=items.filter(validReference);notes.push("Položky "+bad.map(i=>i.name).join(", ")+" sa nepodarilo spoľahlivo spočítať, pridaj ich ručne.")}}
+   if(op!=="label"){const bad=items.filter(i=>!validReference(i));if(bad.length){console.warn(JSON.stringify({event:"dianeo_scan_invalid",operation:op,attempt,reasons:bad.map(whyInvalid),units:bad.map(i=>i.unit)}));if(attempt===0||bad.length===items.length)throw new ProviderError("SCAN_NUTRITION_INVALID","Rozpoznanie nevrátilo reálne výživové údaje alebo odhad porcie. Skús fotografiu znova alebo zadaj počet kusov v texte.",422);items=items.filter(validReference);notes.push("Položky "+bad.map(i=>i.name).join(", ")+" sa nepodarilo spoľahlivo spočítať, pridaj ich ručne.")}}
    result={items,uncertainty:notes.join(" ")};
    }catch(e){const retry=e instanceof ProviderError&&["SCAN_EMPTY","SCAN_NUTRITION_INVALID","MODEL_FORMAT","SCAN_TOO_LONG"].includes(e.code);if(!retry||attempt===1)throw e}}
   }else{
