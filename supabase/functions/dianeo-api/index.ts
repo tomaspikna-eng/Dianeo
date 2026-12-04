@@ -106,7 +106,7 @@ async function providerCall(provider:string,prompt:string,image:string|null,sche
  const key=env("ANTHROPIC_API_KEY"),model=env("ANTHROPIC_MODEL");
  if(!key||!model)throw Error("Claude ešte nie je nakonfigurovaný na serveri.");
  const tool={name:"odpoved",description:"Vráť výsledok presne v požadovanej JSON štruktúre.",input_schema:schema};
- const j=await fetchJSON("https://api.anthropic.com/v1/messages",{method:"POST",headers:claudeHeaders(key),body:JSON.stringify({model,max_tokens:4096,tools:[tool],tool_choice:{type:"tool",name:"odpoved"},messages:[{role:"user",content:[{type:"text",text:prompt+" Výsledok odovzdaj výhradne cez nástroj odpoved."},...(image?[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:image}}]:[])]}]})},65000);
+ const j=await fetchJSON("https://api.anthropic.com/v1/messages",{method:"POST",headers:claudeHeaders(key),body:JSON.stringify({model,max_tokens:4096,tools:[tool],tool_choice:{type:"auto"},messages:[{role:"user",content:[{type:"text",text:prompt+" Výsledok odovzdaj výhradne cez nástroj odpoved."},...(image?[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:image}}]:[])]}]})},65000);
  const input=j.usage?.input_tokens,output=j.usage?.output_tokens;
  let parsed:any=j.content?.find((x:any)=>x.type==="tool_use"&&x.input&&typeof x.input==="object")?.input;
  if(!parsed){const out=j.content?.filter((x:any)=>x.type==="text").map((x:any)=>x.text).join("\n")||"";const cleaned=out.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");try{parsed=JSON.parse(cleaned)}catch{throw new ProviderError(j.stop_reason==="max_tokens"?"SCAN_TOO_LONG":"MODEL_FORMAT","Model nevrátil platnú odpoveď. Skús znova.",502)}}
