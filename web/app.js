@@ -224,7 +224,7 @@ case "addpressure":pressureForm();break;
 case "editpressure":{const p=pressureRows.find(x=>x.id===id);if(p)pressureForm(p);break}
 case "deletepressure":if(pressureOn()&&pressureRows.some(x=>x.id===id)&&confirm("Odstrániť toto meranie tlaku?"))run(async()=>{await rest("dianeo_pressure?id=eq."+encodeURIComponent(id),{method:"DELETE"});await refresh()});break;
 case "statement":statementForm(v);break;
-case "navigate":go(v);break;case "profile":go("profile");break;case "notifications":go("notifications");break;case "close":modal.close();break;
+case "navigate":go(v);break;case "usermenu":break;case "profile":go("profile");break;case "notifications":go("notifications");break;case "close":modal.close();break;
 case "ultra":ultraModal();break;
 case "buyultra":{const c=document.getElementById("ultraNow");if(!c?.checked){tell("Najprv potvrď súhlas so začatím služby.");break}run(async()=>{const ua=String(navigator.userAgent||"").slice(0,400);await rest("dianeo_consents",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify([{kind:"ultra_immediate",version:LEGAL_V,source:"app",user_agent:ua}])});const res=await edge("checkout",{interval:billIv,immediate:true});if(res?.url)location.href=res.url});break}
 case "portal":run(async()=>{const res=await edge("portal");if(res?.url)location.href=res.url});break;
@@ -350,3 +350,6 @@ if(!storedRT()){guestHome();return}$("#landing").hidden=true;let refreshed=false
 if(GOOGLE)document.querySelectorAll(".google").forEach(b=>b.hidden=false);
 restore();
 })();
+
+document.addEventListener("click",e=>{const m=document.querySelector(".user-menu"),b=document.querySelector('[data-action="usermenu"]');if(!m||!b)return;if(e.target.closest('[data-action="usermenu"]')){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));if(!m.hidden)m.querySelector("button")?.focus();return}if(!m.hidden){m.hidden=true;b.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const m=document.querySelector(".user-menu");if(m&&!m.hidden){m.hidden=true;const b=document.querySelector('[data-action="usermenu"]');b?.setAttribute("aria-expanded","false");b?.focus()}});
