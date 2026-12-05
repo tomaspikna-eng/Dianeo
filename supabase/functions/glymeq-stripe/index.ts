@@ -14,7 +14,11 @@ async function verify(payload:string,header:string,secret:string){
  return sigs.some(s=>safeEq(s,mac));}
 async function stripeGet(path:string){const r=await fetch("https://api.stripe.com/v1/"+path,{headers:{Authorization:"Bearer "+env("STRIPE_SECRET_KEY"),"Stripe-Version":"2024-06-20"},signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error("stripe "+r.status);return r.json()}
 const STATUSES=["incomplete","incomplete_expired","trialing","active","past_due","canceled","unpaid","paused"];
+const GLYMEQ_PRODUCT="prod_Vkpp7c7s6IpRNh";
+// Účet Stripe zdieľa aj iný projekt: spracuj len predplatné GLYMEQ.
+function isGlymeq(sub:any){return sub?.metadata?.app==="glymeq"||(sub?.items?.data||[]).some((i:any)=>i?.price?.product===GLYMEQ_PRODUCT||String(i?.price?.lookup_key||"").startsWith("glymeq_"))}
 async function save(sub:any){
+ if(!isGlymeq(sub)){console.log(JSON.stringify({event:"stripe_webhook_other_app"}));return}
  let uid=sub?.metadata?.user_id;
  if(!uid&&typeof sub?.customer==="string"){const c=await stripeGet("customers/"+sub.customer);uid=c?.metadata?.user_id}
  if(typeof uid!=="string"||!/^[0-9a-f-]{36}$/.test(uid)){console.warn(JSON.stringify({event:"stripe_webhook_no_user"}));return}

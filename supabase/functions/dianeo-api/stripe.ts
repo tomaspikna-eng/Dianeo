@@ -33,11 +33,12 @@ async function ensurePrice(interval:"month"|"year"){
 const LOCALES:Record<string,string>={sk:"sk",cs:"cs",en:"en",de:"de",fr:"fr",es:"es",pl:"pl"};
 export async function checkout(user:{id:string,email?:string},sub:any,interval:"month"|"year",lang:string,adminPatch:(row:Record<string,unknown>)=>Promise<void>){
  const price=await ensurePrice(interval);let customer=sub?.stripe_customer_id as string|undefined;
- if(!customer){customer=(await stripe("customers","POST",{email:user.email,metadata:{user_id:user.id}},"glymeq-cust-"+user.id)).id;await adminPatch({stripe_customer_id:customer})}
+ if(!customer){customer=(await stripe("customers","POST",{email:user.email,metadata:{user_id:user.id,app:"glymeq"}},"glymeq-cust-"+user.id)).id;await adminPatch({stripe_customer_id:customer})}
  const tax=(Deno.env.get("STRIPE_AUTOMATIC_TAX")||"")==="1";
  const s=await stripe("checkout/sessions","POST",{mode:"subscription",customer,client_reference_id:user.id,line_items:[{price,quantity:1}],
   success_url:SITE+"/?ultra=ok",cancel_url:SITE+"/?ultra=cancel",locale:LOCALES[lang]||"auto",allow_promotion_codes:true,
-  subscription_data:{metadata:{user_id:user.id}},automatic_tax:tax?{enabled:true}:undefined,customer_update:tax?{address:"auto"}:undefined});
+  metadata:{app:"glymeq",user_id:user.id},subscription_data:{metadata:{user_id:user.id,app:"glymeq"}},automatic_tax:tax?{enabled:true}:undefined,customer_update:tax?{address:"auto"}:undefined});
  return s.url as string;}
-export async function portal(customer:string){return (await stripe("billing_portal/sessions","POST",{customer,return_url:SITE+"/?ultra=portal"})).url as string;}
+const PORTAL_CONFIG=()=>(Deno.env.get("STRIPE_PORTAL_CONFIG")||"bpc_1UjK9vASo7INQStSR9XdVrf6").trim();
+export async function portal(customer:string){return (await stripe("billing_portal/sessions","POST",{customer,configuration:PORTAL_CONFIG(),return_url:SITE+"/?ultra=portal"})).url as string;}
 export async function cancelNow(subId:string){try{await stripe("subscriptions/"+subId,"DELETE")}catch{}}
