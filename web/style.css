@@ -228,3 +228,18 @@ button.danger{color:#f87171;border-color:#f8717199}
 .user-menu .menu-logout{color:#f87171}
 .ean-or{text-align:center;margin:14px 0 6px}
 .outbox-bar{position:fixed;z-index:70;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 70px);width:min(560px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid #f5c842;border-radius:12px;background:#1d1a0e;box-shadow:0 12px 30px rgba(0,0,0,.5);color:#f5c842;font-size:.92rem}.outbox-bar button{min-height:36px;padding:4px 12px}
+.output.md{display:grid;gap:6px;line-height:1.45}.output.md h4{margin:8px 0 0;font-size:.95rem}.output.md ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.plan-intro{color:var(--muted);font-size:.88rem;line-height:1.45}
+.plan-day{border:1px solid var(--line);border-radius:14px;background:var(--field);overflow:hidden}
+.plan-day-head{padding:9px 12px;font-family:"Saira Condensed",sans-serif;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.86rem;color:var(--teal);border-bottom:1px solid var(--line)}
+.plan-meal{display:flex;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.plan-meal>.grow>b{font-family:"Saira Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
+.plan-meal ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:2px;font-size:.9rem}
+.plan-change{margin-top:5px;font-size:.76rem;color:var(--yellow)}
+.plan-num{text-align:right;flex:none;min-width:64px;display:grid}
+.plan-num b{font-size:1.35rem;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.1}.plan-num b small{font-size:.75rem;color:var(--muted)}
+.plan-num>small{font-size:.66rem;color:var(--muted)}.plan-num span{font-size:.76rem;color:var(--orange);margin-top:3px}
+.plan-total{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px;background:#0c0d0f}
+.plan-total b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums}.plan-total small{color:var(--muted);font-size:.64rem}
+.plan-notes{font-size:.84rem;color:var(--muted)}.plan-notes summary{cursor:pointer;padding:6px 0;color:var(--txt)}.plan-notes ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}
+@media(max-width:420px){.plan-total{grid-template-columns:repeat(2,minmax(0,1fr))}}
